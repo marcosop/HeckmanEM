@@ -216,12 +216,12 @@ HessianaQ <- function(y, x, w, cc, beta=beta, gama=gama, rho=rho, sigma=sigma, n
       suma2       <- suma2 - t(aux41)%*%SigI%*%d.Ssigma2%*%SigI%*%uy + t(aux41)%*%SigI%*%d.Ssigma2%*%SigI%*%aux5
       suma3       <- suma3 - t(aux41)%*%SigI%*%d.Srho%*%SigI%*%uy + t(aux41)%*%SigI%*%d.Srho%*%SigI%*%aux5
 
-      suma4       <- suma4 + 0.5*sum(diag(SigI%*%d.Ssigma2%*%SigI%*%d.Ssigma2 - SigI%*%d2.Ssigma2))
-      + 0.5*sum(diag(aux2%*%(SigI%*%d2.Ssigma2%*%SigI - 2*SigI%*%d.Ssigma2%*%SigI%*%d.Ssigma2%*%SigI)))
-      suma5       <- suma5 + 0.5*sum(diag(SigI%*%d.Srho%*%SigI%*%d.Ssigma2 - SigI%*%d2.Ssigma2rho))
-      + 0.5*sum(diag(aux2%*%(SigI%*%d2.Ssigma2rho%*%SigI - SigI%*%d.Srho%*%SigI%*%d.Ssigma2%*%SigI - SigI%*%d.Ssigma2%*%SigI%*%d.Srho%*%SigI)))
-      suma6       <- suma6 + 0.5*sum(diag(SigI%*%d.Srho%*%SigI%*%d.Srho - SigI%*%d2.Srho))
-      + 0.5*sum(diag(aux2%*%(SigI%*%d2.Srho%*%SigI - 2*SigI%*%d.Srho%*%SigI%*%d.Srho%*%SigI)))
+      suma4       <- suma4 + 0.5*sum(diag(SigI%*%d.Ssigma2%*%SigI%*%d.Ssigma2 - SigI%*%d2.Ssigma2)) +
+      0.5*sum(diag(aux2%*%(SigI%*%d2.Ssigma2%*%SigI - 2*SigI%*%d.Ssigma2%*%SigI%*%d.Ssigma2%*%SigI)))
+      suma5       <- suma5 + 0.5*sum(diag(SigI%*%d.Srho%*%SigI%*%d.Ssigma2 - SigI%*%d2.Ssigma2rho)) +
+      0.5*sum(diag(aux2%*%(SigI%*%d2.Ssigma2rho%*%SigI - SigI%*%d.Srho%*%SigI%*%d.Ssigma2%*%SigI - SigI%*%d.Ssigma2%*%SigI%*%d.Srho%*%SigI)))
+      suma6       <- suma6 + 0.5*sum(diag(SigI%*%d.Srho%*%SigI%*%d.Srho - SigI%*%d2.Srho)) +
+      0.5*sum(diag(aux2%*%(SigI%*%d2.Srho%*%SigI - 2*SigI%*%d.Srho%*%SigI%*%d.Srho%*%SigI)))
 
       sbetac[i,]  <- t(aux41)%*%SigI%*%uy - t(aux41)%*%SigI%*%aux5
       ssigma2[i]  <- -0.5*sum(diag(SigI%*%d.Ssigma2)) + 0.5*sum(diag(aux2%*%SigI%*%d.Ssigma2%*%SigI))
@@ -360,12 +360,12 @@ HessianaQ <- function(y, x, w, cc, beta=beta, gama=gama, rho=rho, sigma=sigma, n
       suma2       <- suma2 - t(aux41)%*%SigI%*%d.Ssigma2%*%SigI%*%uy + U0*t(aux41)%*%SigI%*%d.Ssigma2%*%SigI%*%aux5
       suma3       <- suma3 - t(aux41)%*%SigI%*%d.Srho%*%SigI%*%uy    + U0*t(aux41)%*%SigI%*%d.Srho%*%SigI%*%aux5
 
-      suma4       <- suma4 + 0.5*sum(diag(SigI%*%d.Ssigma2%*%SigI%*%d.Ssigma2 - SigI%*%d2.Ssigma2))
-      + 0.5*sum(diag(aux2%*%(SigI%*%d2.Ssigma2%*%SigI - 2*SigI%*%d.Ssigma2%*%SigI%*%d.Ssigma2%*%SigI)))
-      suma5       <- suma5 + 0.5*sum(diag(SigI%*%d.Srho%*%SigI%*%d.Ssigma2 - SigI%*%d2.Ssigma2rho))
-      + 0.5*sum(diag(aux2%*%(SigI%*%d2.Ssigma2rho%*%SigI - SigI%*%d.Srho%*%SigI%*%d.Ssigma2%*%SigI - SigI%*%d.Ssigma2%*%SigI%*%d.Srho%*%SigI)))
-      suma6       <- suma6 + 0.5*sum(diag(SigI%*%d.Srho%*%SigI%*%d.Srho - SigI%*%d2.Srho))
-      + 0.5*sum(diag(aux2%*%(SigI%*%d2.Srho%*%SigI - 2*SigI%*%d.Srho%*%SigI%*%d.Srho%*%SigI)))
+      suma4       <- suma4 + 0.5*sum(diag(SigI%*%d.Ssigma2%*%SigI%*%d.Ssigma2 - SigI%*%d2.Ssigma2)) +
+      0.5*sum(diag(aux2%*%(SigI%*%d2.Ssigma2%*%SigI - 2*SigI%*%d.Ssigma2%*%SigI%*%d.Ssigma2%*%SigI)))
+      suma5       <- suma5 + 0.5*sum(diag(SigI%*%d.Srho%*%SigI%*%d.Ssigma2 - SigI%*%d2.Ssigma2rho)) +
+      0.5*sum(diag(aux2%*%(SigI%*%d2.Ssigma2rho%*%SigI - SigI%*%d.Srho%*%SigI%*%d.Ssigma2%*%SigI - SigI%*%d.Ssigma2%*%SigI%*%d.Srho%*%SigI)))
+      suma6       <- suma6 + 0.5*sum(diag(SigI%*%d.Srho%*%SigI%*%d.Srho - SigI%*%d2.Srho)) +
+      0.5*sum(diag(aux2%*%(SigI%*%d2.Srho%*%SigI - 2*SigI%*%d.Srho%*%SigI%*%d.Srho%*%SigI)))
 
       sbetac[i,]  <- t(aux41)%*%SigI%*%uy - U0*t(aux41)%*%SigI%*%aux5
       ssigma2[i]  <- -0.5*sum(diag(SigI%*%d.Ssigma2)) + 0.5*sum(diag(aux2%*%SigI%*%d.Ssigma2%*%SigI))
